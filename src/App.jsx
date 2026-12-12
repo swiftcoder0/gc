@@ -1,16 +1,16 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { useAuth } from './context/AuthContext';
-import {
-  Navbar,
-  PortalHero,
-  CenteredLogoScreen,
-  WelcomeScreen,
-  MemberLogin,
-  AdminLogin,
-  InductionLetter,
-  MemberDashboard,
-  AdminDashboard,
-} from './components';
+import Navbar from './components/Navbar';
+import MemberLogin from './components/MemberLogin';
+import AdminLogin from './components/AdminLogin';
+import InductionLetter from './components/InductionLetter';
+import MemberDashboard from './components/MemberDashboard';
+import AdminDashboard from './components/AdminDashboard';
+import './private.css';
+
+const Experience = lazy(() => import.meta.env.VITE_LEGACY_PORTAL === 'true'
+  ? import('./components/PortalHero')
+  : import('./tower/GothamTowerExperience'));
 
 export default function App() {
   const { currentScreen, loading } = useAuth();
@@ -33,13 +33,12 @@ export default function App() {
     );
   }
 
-  // If on initial landing view, render Screen 1: The Portal Hero
   if (currentScreen === 'welcome') {
-    return <PortalHero />;
+    return <Suspense fallback={<div role="status" className="p-6">Gotham Collage</div>}><Experience /></Suspense>;
   }
 
   return (
-    <div className="min-h-screen bg-[#0b0b0b] text-[#e8e8e6] flex flex-col relative selection:bg-white selection:text-black">
+    <div className="gc-private min-h-screen bg-[#0b0b0b] text-[#e8e8e6] flex flex-col relative selection:bg-white selection:text-black">
       {/* Background Grid Pattern */}
       <div className="fixed inset-0 bg-grid-pattern opacity-40 pointer-events-none -z-10" />
 

@@ -5,6 +5,11 @@
  */
 
 export const ASSET_PATHS = {
+  tower: {
+    portal: '/assets/tower/Portal.glb',
+    bird: '/assets/tower/ChattyBird.glb',
+    hosts: ['/assets/tower/HostMale.glb', '/assets/tower/HostFemale.glb'],
+  },
   // Image Assets (/public/assets/images/)
   images: {
     logo: '/assets/images/gotham-logo.jpg',

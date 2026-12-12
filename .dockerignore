@@ -1,0 +1,10 @@
+node_modules
+.git
+data
+dist
+reference
+Gotham-Tower
+.tower-review
+tests
+.env*
+*.log

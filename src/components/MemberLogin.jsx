@@ -62,7 +62,7 @@ export default function MemberLogin() {
                 GOTHAM COLLAGE
               </h1>
               <p className="font-mono text-[10px] sm:text-xs text-[#8E93A6] tracking-widest uppercase mt-0.5">
-                Building What's Next.
+                Member portal
               </p>
             </div>
           </div>
@@ -92,6 +92,7 @@ export default function MemberLogin() {
                   onChange={(e) => setMemberId(e.target.value)}
                   placeholder="e.g. GC-DES-001"
                   className="w-full pl-9 pr-3 py-3 sm:py-2.5 bg-transparent text-sm sm:text-xs text-white placeholder-[#454756] font-mono focus:outline-none uppercase"
+                  aria-label="Member ID"
                   autoComplete="username"
                   required
                 />
@@ -113,6 +114,7 @@ export default function MemberLogin() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
                   className="w-full pl-9 pr-10 py-3 sm:py-2.5 bg-transparent text-sm sm:text-xs text-white placeholder-[#454756] font-mono focus:outline-none"
+                  aria-label="Password"
                   autoComplete="current-password"
                   required
                 />
@@ -120,7 +122,7 @@ export default function MemberLogin() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#55586B] hover:text-[#9EA2B4] transition-colors min-h-[44px] min-w-[36px] justify-center"
-                  tabIndex={-1}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>

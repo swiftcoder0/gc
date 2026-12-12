@@ -9,14 +9,13 @@ export const config = {
     name: 'Gotham Collage',
     legalName: 'Gotham Collage',
     tagline: 'Building Projects. Creating Founders. Launching Startups.',
-    heroLabel: 'WELCOME TO GOTHAM COLLAGE',
+    heroLabel: 'Student-led venture studio',
     heroHeadline: {
-      part1: 'IDEAS ARE EVERYWHERE.',
-      part2: 'FOUNDERS ARE BUILT',
-      accent: 'HERE.',
+      part1: 'Talent is everywhere.',
+      part2: 'Access isn’t.',
     },
     subLine: 'A venture studio built by ambitious minds.',
-    buttonText: 'Enter Our World →',
+    buttonText: 'Enter the tower',
     logoPath: '/images/gc-logo-transparent.png',
   },
 
@@ -61,6 +60,7 @@ export const config = {
   // Social Links (SPEC v2: Show icon ONLY if URL is populated)
   socials: {
     linkedin: 'https://www.linkedin.com/company/gotham-collage',
+    instagram: 'https://www.instagram.com/gothamcollage/',
     x: '',        // Hidden until real URL provided
     youtube: '',  // Hidden until real URL provided
     discord: '',  // Hidden until real URL provided

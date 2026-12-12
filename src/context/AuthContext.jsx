@@ -45,10 +45,12 @@ export function AuthProvider({ children }) {
     const handleHash = () => {
       if (typeof window === 'undefined') return;
       const hash = window.location.hash.toLowerCase();
-      if (hash.includes('admin')) {
+      if (hash === '#admin') {
         setCurrentScreen('admin_login');
-      } else if (hash.includes('member') || hash.includes('login') || hash.includes('signin')) {
+      } else if (['#member', '#login', '#signin'].includes(hash)) {
         setCurrentScreen('member_login');
+      } else {
+        setCurrentScreen(screen => ['member_login', 'admin_login'].includes(screen) ? 'welcome' : screen);
       }
     };
     handleHash();
@@ -67,7 +69,7 @@ export function AuthProvider({ children }) {
   };
 
   const backToWelcome = () => {
-    if (typeof window !== 'undefined' && (window.location.hash.includes('login') || window.location.hash.includes('admin') || window.location.hash.includes('member'))) {
+    if (typeof window !== 'undefined' && window.location.hash) {
       window.history.pushState(null, '', window.location.pathname);
     }
     setCurrentScreen('welcome');
@@ -185,6 +187,7 @@ export function AuthProvider({ children }) {
     } finally {
       setUser(null);
       setIsAdmin(false);
+      window.history.replaceState(null, '', window.location.pathname);
       setCurrentScreen('welcome');
     }
   };
