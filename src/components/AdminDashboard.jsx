@@ -335,7 +335,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Tabs */}
-      <div className="border-b border-[#20222F] flex space-x-6 overflow-x-auto whitespace-nowrap pb-1">
+      <div className="gc-admin-tabs border-b border-[#20222F] flex flex-wrap gap-x-6 gap-y-2 pb-1">
         <button
           onClick={() => { setActiveTab('members'); setNotification(null); setEditingMember(null); }}
           className={`pb-3 text-xs font-mono tracking-wider uppercase border-b-2 transition-all flex items-center space-x-2 ${
@@ -482,8 +482,8 @@ export default function AdminDashboard() {
               </form>
             ) : (
               /* Members Table */
-              <div className="border border-[#222430] rounded-xl overflow-hidden bg-[#0A0B0E]">
-                <table className="w-full text-left text-xs font-mono border-collapse">
+              <div tabIndex={0} role="region" aria-label="Member registry" className="border border-[#222430] rounded-xl overflow-x-auto bg-[#0A0B0E]">
+                <table className="w-full min-w-[670px] text-left text-xs font-mono border-collapse">
                   <thead>
                     <tr className="border-b border-[#222430] bg-[#12131A] text-[#7A7F92]">
                       <th className="py-2.5 px-3">Member ID</th>

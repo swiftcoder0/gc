@@ -7,10 +7,14 @@
     "dev:client": "vite",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "build": "vite build",
+    "test": "node --test tests/tower.test.mjs",
+    "test:browser": "node tests/browser.mjs",
     "start": "node server/index.js",
     "seed": "node server/seed.js"
   },
   "dependencies": {
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
     "@types/canvas-confetti": "^1.9.0",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
@@ -31,6 +35,10 @@
     "react-dom": "^18.3.1",
     "tailwind-merge": "^2.6.0",
     "tailwindcss": "^3.4.17",
+    "three": "0.170.0",
     "vite": "^6.0.7"
+  },
+  "devDependencies": {
+    "playwright-core": "1.57.0"
   }
 }

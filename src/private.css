@@ -1,0 +1,115 @@
+.gc-private {
+  font-family: Inter, Arial, sans-serif;
+  background: radial-gradient(ellipse at 45% 0, #20252b, transparent 58%), #060709;
+  color: #f2f3f4;
+}
+.gc-private :is(.font-serif, .font-mono):not(.parchment-sheet *) {
+  font-family: inherit;
+}
+.gc-private :is(form, header, main > div, main) {
+  min-width: 0;
+  max-width: 100%;
+}
+.gc-private main > div.max-w-4xl {
+  max-width: min(100%, 64rem);
+  width: 100%;
+}
+.gc-private :is(form, input, select, textarea) {
+  color-scheme: dark;
+}
+.gc-private :is(input, select, textarea):focus {
+  outline: 1px solid #bac6cf;
+}
+.gc-private button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.gc-private
+  :is(
+    label,
+    th,
+    .gc-admin-tabs button:not(.border-white),
+    [class*='text-[#74788A]'],
+    [class*='text-[#656A7C]']
+  ) {
+  color: #b6bdc6;
+}
+.gc-private .gc-admin-tabs button {
+  letter-spacing: 0.05em;
+  text-align: left;
+}
+.gc-private .text-xs:not(.parchment-sheet *) {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.gc-private [role='region']:focus-visible {
+  outline: 2px solid silver;
+}
+.gc-private .parchment-sheet,
+.gc-private .parchment-sheet * {
+  color-scheme: light;
+}
+@media (max-width: 640px) {
+  .gc-private .gc-admin-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  .gc-private .gc-admin-tabs button {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  .gc-admin-tabs button svg {
+    flex: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gc-private * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.gc-private :is(button, a):focus-visible {
+  outline: 2px solid #ddd;
+  outline-offset: 3px;
+}
+.gc-private :is([class*='bg-[#0E0F14]'], [class*='bg-[#0A0B0E]']) {
+  background: #101216;
+  border-color: #32363a;
+}
+.gc-private :is([class*='text-amber'], [class*='text-[#8FE8FF]']):not(.parchment-sheet *) {
+  color: #e3e7ed;
+}
+.gc-private .parchment-sheet {
+  overflow-wrap: anywhere;
+}
+.gc-private [class*='placeholder-']::placeholder {
+  color: #969da9;
+}
+.gc-private .max-w-sm form {
+  font-size: 15px;
+}
+.gc-private .max-w-sm form input {
+  min-height: 44px;
+}
+.gc-private button[class*='bg-red-9'] {
+  color: #e5e7eb;
+  background: #17191bed;
+  border-color: #80899470;
+}
+.gc-private header {
+  background: #080a0de8;
+}
+@media (max-width: 640px) {
+  .gc-private input,
+  .gc-private textarea,
+  .gc-private select {
+    font-size: 16px;
+  }
+  .gc-private button {
+    overflow-wrap: anywhere;
+  }
+  .gc-private .max-w-sm {
+    width: 100%;
+  }
+}

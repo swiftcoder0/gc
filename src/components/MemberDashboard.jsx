@@ -40,16 +40,16 @@ export default function MemberDashboard() {
   }, []);
 
   return (
-    <div className="relative h-[100dvh] flex flex-col justify-between p-4 sm:p-12 lg:p-16 text-white overflow-hidden">
+    <div className="relative min-h-[100dvh] flex flex-col justify-between gap-12 p-4 sm:p-12 lg:p-16 text-white">
       {/* Gotham Tower Background Video Loop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-black">
         <video
-          autoPlay
+          autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
           loop
           muted
           playsInline
           poster="/assets/images/gotham-tower.png"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-center grayscale opacity-60"
         >
           <source src="/assets/video/gotham-tower-background.mp4" type="video/mp4" />
           <source src="/assets/video/gotham%20tower%20background.mp4" type="video/mp4" />
@@ -109,7 +109,7 @@ export default function MemberDashboard() {
             No Active Announcements
           </div>
         ) : (
-          <div className="max-h-28 sm:max-h-44 overflow-y-auto space-y-2 pr-1 pt-1">
+          <div className="max-h-[32dvh] sm:max-h-64 overflow-y-auto space-y-2 pr-1 pt-1">
             {announcements.map((item) => {
               const isPersonal = item.target_type === 'PERSONAL';
               return (
@@ -140,7 +140,7 @@ export default function MemberDashboard() {
                   <h3 className="font-serif text-xs font-bold text-white drop-shadow leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-[11px] text-zinc-300 font-sans leading-relaxed mt-1 whitespace-pre-wrap">
+                  <p className="text-sm text-zinc-200 font-sans leading-relaxed mt-1 whitespace-pre-wrap">
                     {item.message}
                   </p>
                 </div>

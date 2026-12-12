@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+.tower-review/
+Gotham-Tower/
 .pnpm-store/
 
 # Production build outputs

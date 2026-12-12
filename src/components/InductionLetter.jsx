@@ -1,7 +1,5 @@
 import React, { useState, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
 import { Download, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 /**
@@ -23,6 +21,8 @@ export default function InductionLetter() {
     setDownloading(true);
 
     try {
+      const [{ jsPDF }, { default: html2canvas }] = await Promise.all([import('jspdf'), import('html2canvas')]);
+      await document.fonts.ready;
       const element = letterRef.current;
       
       const canvas = await html2canvas(element, {
@@ -39,10 +39,10 @@ export default function InductionLetter() {
         format: 'a4',
       });
 
-      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfWidth = Math.min(pdf.internal.pageSize.getWidth(), 297 * canvas.width / canvas.height);
       const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
 
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, Math.min(pdfHeight, 297));
+      pdf.addImage(imgData, 'PNG', (210 - pdfWidth) / 2, 0, pdfWidth, pdfHeight);
       pdf.save(`Gotham-Collage-Induction-Letter-${user?.member_id || 'Member'}.pdf`);
     } catch (err) {
       console.error('Failed to generate PDF:', err);
